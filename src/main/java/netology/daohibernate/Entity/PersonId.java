@@ -1,35 +1,26 @@
 package netology.daohibernate.Entity;
 
-import jakarta.persistence.Id;
-
 import java.io.Serializable;
 import java.util.Objects;
 
 public class PersonId implements Serializable {
-    @Id
-    private Long id;
-    @Id
-    private String passportNumber;
 
-    public PersonId() {}
-
-    public PersonId(Long id, String passportNumber) {
-        this.id = id;
-        this.passportNumber = passportNumber;
-    }
-
+    private String name;
+    private String surname;
+    private Integer age;
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof PersonId)) return false;
-        PersonId that = (PersonId) o;
-        return Objects.equals(id, that.id) &&
-                Objects.equals(passportNumber, that.passportNumber);
+        if (o == null || getClass() != o.getClass()) return false;
+        PersonId personId = (PersonId) o;
+        return Objects.equals(name, personId.name) &&
+                Objects.equals(surname, personId.surname) &&
+                Objects.equals(age, personId.age);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, passportNumber);
+        return Objects.hash(name, surname, age);
     }
 }
